@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World War I - History 3rd ESO</title>
+    <style>
+        /* --- Variables and Reset --- */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --text: #333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        nav button {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* --- Main Container --- */
+        main {
+            flex: 1;
+            padding: 2rem 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1574280521655-276cb0db7c54?auto=format&fit=crop&q=80&w=1000') center/cover;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            color: white;
+            border: none;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-start {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-start:hover {
+            background-color: #c0392b;
+            transform: scale(1.05);
+        }
+
+        /* --- Content Cards --- */
+        .grid-repaso {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary);
+        }
+
+        .card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Interactive Part --- */
+        .interactive-container {
+            text-align: center;
+        }
+
+        .instructions {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            background: #fff3cd;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 5px solid #ffeeba;
+        }
+
+        .countries-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            min-height: 60px;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed #ccc;
+        }
+
+        .country-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .country-btn.selected {
+            background-color: #f1c40f;
+            color: var(--dark);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+        }
+
+        .alliances-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .alliances-grid { grid-template-columns: 1fr; }
+        }
+
+        .alliance-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-height: 150px;
+            border-top: 5px solid;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .alliance-box:hover {
+            background: #f8f9fa;
+        }
+
+        .entente { border-color: #3498db; }
+        .centrales { border-color: var(--accent); }
+
+        .alliance-box h3 { margin-bottom: 1rem; }
+        
+        .box-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-check {
+            margin-top: 2rem;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-check:hover { background-color: #219653; }
+
+        .feedback-interactivo {
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- Quiz Section --- */
+        .quiz-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question p {
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: var(--light);
+        }
+
+        .options input { margin-right: 10px; }
+
+        .quiz-results {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--primary);
+            color: white;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>History - 3rd ESO</h1>
+        <nav>
+            <button onclick="navigate('inicio')" id="nav-inicio" class="active">Home</button>
+            <button onclick="navigate('repaso')" id="nav-repaso">Overview</button>
+            <button onclick="navigate('fases')" id="nav-fases">War Phases</button>
+            <button onclick="navigate('interactivo')" id="nav-interactivo">Interactive</button>
+            <button onclick="navigate('quiz')" id="nav-quiz">Final Quiz</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 1: HOME -->
+        <section id="inicio" class="section active">
+            <div class="hero">
+                <h2>The Great War (1914-1918)</h2>
+                <p>Discover the causes, development, and consequences of one of history's most devastating global conflicts.</p>
+                <button class="btn-start" onclick="navigate('repaso')">Start Learning</button>
+            </div>
+            <div class="card" style="text-align: center;">
+                <h3>What's inside?</h3>
+                <p>This app will help you master the WWI unit. Check the theory in the <strong>Overview</strong> and <strong>Phases</strong> sections, practice alliances in the <strong>Interactive</strong> zone, and test your knowledge in the <strong>Final Quiz</strong>.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: OVERVIEW -->
+        <section id="repaso" class="section">
+            <h2>Theory Overview: World War I</h2>
+            <div class="grid-repaso">
+                <div class="card">
+                    <h3>1. Causes and Trigger</h3>
+                    <p>Tensions during the "Armed Peace":</p>
+                    <ul>
+                        <li><strong>Imperialism:</strong> Rivalry over colonies in Africa and Asia.</li>
+                        <li><strong>Nationalism:</strong> Tension in the Balkans ("The Powder Keg of Europe").</li>
+                        <li><strong>Militarism:</strong> The Arms Race.</li>
+                        <li><strong>Alliance System:</strong> Secret defensive treaties.</li>
+                    </ul>
+                    <p><strong>The Trigger:</strong> The assassination of Archduke Franz Ferdinand (heir to the Austro-Hungarian throne) in Sarajevo on June 28, 1914.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>2. The Blocs</h3>
+                    <p>Europe was split into two main alliances:</p>
+                    <ul>
+                        <li><strong>Triple Entente (Allies):</strong> France, United Kingdom, Russia (until 1917), Italy (joined 1915), USA (joined 1917).</li>
+                        <li><strong>Central Powers:</strong> Germany, Austria-Hungary, Ottoman Empire, and Bulgaria.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>3. Characteristics of the War</h3>
+                    <ul>
+                        <li><strong>Total War:</strong> Entire economies and populations were mobilized for the war effort.</li>
+                        <li><strong>New Weapons:</strong> Machine guns, poison gas, tanks, planes, and submarines (U-boats).</li>
+                        <li><strong>Women's Role:</strong> Massive entry into the industrial workforce (munitions factories) while men were at the front.</li>
+                        <li><strong>Propaganda:</strong> Used by States to maintain morale and foster hatred of the enemy.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>4. Consequences</h3>
+                    <ul>
+                        <li><strong>Treaty of Versailles (1919):</strong> Harsh economic and military sanctions imposed on Germany.</li>
+                        <li><strong>Fall of Empires:</strong> Collapse of the Russian, German, Austro-Hungarian, and Ottoman empires.</li>
+                        <li><strong>New Map:</strong> New countries emerged (Poland, Czechoslovakia, Yugoslavia).</li>
+                        <li><strong>League of Nations:</strong> An organization created to maintain world peace.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PHASES OF THE WAR -->
+        <section id="fases" class="section">
+            <h2>Phases of the Conflict</h2>
+            <div class="grid-repaso">
+                <div class="card">
+                    <h3>1914: War of Movement</h3>
+                    <p>Countries attempted a quick victory:</p>
+                    <ul>
+                        <li><strong>Western Front:</strong> Germany attacked France through Belgium (Schlieffen Plan), but was stopped by the French at the <strong>Battle of the Marne</strong>.</li>
+                        <li><strong>Eastern Front:</strong> Russian advance was faster than expected, but Germany stopped them at the Battle of Tannenberg.</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>1915-1916: Trench Warfare</h3>
+                    <p>The fronts stabilized into a war of attrition:</p>
+                    <ul>
+                        <li>Thousands of kilometers of <strong>trenches</strong> were dug from Switzerland to the North Sea.</li>
+                        <li>Extremely bloody battles with minimal gains, such as <strong>Verdun</strong> and the <strong>Somme</strong>.</li>
+                        <li>Miserable living conditions (mud, disease, rats).</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>1917: The Decisive Year</h3>
+                    <p>Two key events changed the course of the war:</p>
+                    <ul>
+                        <li><strong>Russian Revolution:</strong> Russia suffered a Communist revolution, overthrew the Tsar, and left the war (Brest-Litovsk Treaty).</li>
+                        <li><strong>USA Entry:</strong> Following German U-boat attacks on neutral ships (e.g., sinking of the Lusitania), the USA declared war on the Central Powers, providing fresh troops and massive economic resources.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>1918: End of the War</h3>
+                    <p>The collapse of the Central Powers:</p>
+                    <ul>
+                        <li>Germany launched a final offensive but failed against Allied resistance.</li>
+                        <li>The Allies counter-attacked successfully with American support.</li>
+                        <li>Internal revolts broke out in Germany and Austria-Hungary.</li>
+                        <li>On <strong>November 11, 1918</strong>, Germany signed the <strong>Armistice</strong>, ending the fighting.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE -->
+        <section id="interactivo" class="section">
+            <h2>Interactive Game: Alliance System</h2>
+            <div class="interactive-container">
+                <div class="instructions">
+                    <strong>Instructions:</strong> Click/Tap a country to select it, then click/tap the alliance it belonged to at the start of the war.
+                </div>
+
+                <!-- Countries -->
+                <div class="countries-pool" id="pool">
+                    <button class="country-btn" onclick="selectCountry(this, 'France')">France</button>
+                    <button class="country-btn" onclick="selectCountry(this, 'Germany')">Germany</button>
+                    <button class="country-btn" onclick="selectCountry(this, 'United Kingdom')">United Kingdom</button>
+                    <button class="country-btn" onclick="selectCountry(this, 'Austria-Hungary')">Austria-Hungary</button>
+                    <button class="country-btn" onclick="selectCountry(this, 'Russia')">Russia</button>
+                    <button class="country-btn" onclick="selectCountry(this, 'Ottoman Empire')">Ottoman Empire</button>
+                </div>
+
+                <!-- Drop zones -->
+                <div class="alliances-grid">
+                    <div class="alliance-box entente" onclick="placeCountry('entente')">
+                        <h3>Triple Entente (Allies)</h3>
+                        <div class="box-content" id="entente-box"></div>
+                    </div>
+                    
+                    <div class="alliance-box centrales" onclick="placeCountry('centrales')">
+                        <h3>Central Powers</h3>
+                        <div class="box-content" id="centrales-box"></div>
+                    </div>
+                </div>
+
+                <button class="btn-check" onclick="checkAlliances()">Check Answers</button>
+                <div id="feedback-juego" class="feedback-interactivo"></div>
+                <button id="btn-reset-juego" class="btn-check" style="display:none; background-color: var(--secondary);" onclick="resetGame()">Play Again</button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FINAL QUIZ -->
+        <section id="quiz" class="section">
+            <h2>Final Quiz</h2>
+            <div class="quiz-container">
+                <form id="quiz-form">
+                    <div class="question">
+                        <p>1. What was the main trigger for the start of WWI in 1914?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="a"> The Treaty of Versailles.</label>
+                            <label><input type="radio" name="q1" value="b"> The assassination of Archduke Franz Ferdinand.</label>
+                            <label><input type="radio" name="q1" value="c"> The invasion of Poland.</label>
+                            <label><input type="radio" name="q1" value="d"> The sinking of the Lusitania.</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p>2. Which country withdrew from the war in 1917 due to an internal revolution?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="a"> France.</label>
+                            <label><input type="radio" name="q2" value="b"> Italy.</label>
+                            <label><input type="radio" name="q2" value="c"> Russia.</label>
+                            <label><input type="radio" name="q2" value="d"> USA.</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p>3. What is the phase of the war (1915-1916) known for static fronts and defensive ditches?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="a"> War of Movement.</label>
+                            <label><input type="radio" name="q3" value="b"> Blitzkrieg.</label>
+                            <label><input type="radio" name="q3" value="c"> Trench Warfare.</label>
+                            <label><input type="radio" name="q3" value="d"> Armed Peace.</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p>4. Which treaty imposed harsh sanctions on Germany at the end of the war?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q4" value="a"> Treaty of Tordesillas.</label>
+                            <label><input type="radio" name="q4" value="b"> Treaty of Versailles.</label>
+                            <label><input type="radio" name="q4" value="c"> Warsaw Pact.</label>
+                            <label><input type="radio" name="q4" value="d"> Peace of Paris.</label>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-check" onclick="checkQuiz()">Submit Quiz</button>
+                </form>
+
+                <div id="quiz-results" class="quiz-results"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 - Educational Resources | History 3rd ESO</p>
+    </footer>
+
+    <script>
+        // --- Navigation ---
+        function navigate(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('nav-' + sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // --- Interactive Game Logic ---
+        let selectedElement = null;
+        const correctAlliances = {
+            'France': 'entente',
+            'United Kingdom': 'entente',
+            'Russia': 'entente',
+            'Germany': 'centrales',
+            'Austria-Hungary': 'centrales',
+            'Ottoman Empire': 'centrales'
+        };
+
+        function selectCountry(element, countryName) {
+            document.querySelectorAll('.country-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedElement = element;
+        }
+
+        function placeCountry(allianceId) {
+            if (!selectedElement) return;
+            const targetBox = document.getElementById(allianceId + '-box');
+            targetBox.appendChild(selectedElement);
+            selectedElement.classList.remove('selected');
+            selectedElement = null;
+        }
+
+        function checkAlliances() {
+            const allCountries = document.querySelectorAll('.country-btn');
+            let correctCount = 0;
+            let totalMoved = 0;
+
+            allCountries.forEach(btn => {
+                const parentId = btn.parentElement.id;
+                if (parentId !== 'pool') {
+                    totalMoved++;
+                    const placedAlliance = parentId.split('-')[0];
+                    const countryName = btn.innerText;
+                    if (correctAlliances[countryName] === placedAlliance) {
+                        btn.style.backgroundColor = '#27ae60';
+                        correctCount++;
+                    } else {
+                        btn.style.backgroundColor = '#e74c3c';
+                    }
+                }
+            });
+
+            const feedback = document.getElementById('feedback-juego');
+            const resetBtn = document.getElementById('btn-reset-juego');
+
+            if (totalMoved < 6) {
+                feedback.style.color = '#e67e22';
+                feedback.innerText = "Please classify all countries first!";
+                return;
+            }
+
+            if (correctCount === 6) {
+                feedback.style.color = '#27ae60';
+                feedback.innerText = "Excellent! You got them all correct.";
+                resetBtn.style.display = 'inline-block';
+            } else {
+                feedback.style.color = '#e74c3c';
+                feedback.innerText = `You got ${correctCount} out of 6. Check the red buttons.`;
+                resetBtn.style.display = 'inline-block';
+            }
+        }
+
+        function resetGame() {
+            const pool = document.getElementById('pool');
+            document.querySelectorAll('.country-btn').forEach(btn => {
+                btn.style.backgroundColor = '#3498db';
+                pool.appendChild(btn);
+            });
+            document.getElementById('feedback-juego').innerText = "";
+            document.getElementById('btn-reset-juego').style.display = 'none';
+        }
+
+        // --- Quiz Logic ---
+        function checkQuiz() {
+            const answers = { q1: 'b', q2: 'c', q3: 'c', q4: 'b' };
+            let score = 0;
+            const form = document.getElementById('quiz-form');
+            const resultsDiv = document.getElementById('quiz-results');
+            let allAnswered = true;
+
+            for (let i = 1; i <= 4; i++) {
+                const selected = form.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    if (selected.value === answers['q' + i]) score++;
+                } else {
+                    allAnswered = false;
+                }
+            }
+
+            if (!allAnswered) {
+                alert("Please answer all questions before submitting.");
+                return;
+            }
+
+            resultsDiv.style.display = 'block';
+            if (score === 4) {
+                resultsDiv.style.backgroundColor = '#d4edda';
+                resultsDiv.style.color = '#155724';
+                resultsDiv.innerHTML = `Perfect! Score: ${score}/4. You're a history expert!`;
+            } else if (score >= 2) {
+                resultsDiv.style.backgroundColor = '#fff3cd';
+                resultsDiv.style.color = '#856404';
+                resultsDiv.innerHTML = `Good job! Score: ${score}/4. Review the overview for a better score.`;
+            } else {
+                resultsDiv.style.backgroundColor = '#f8d7da';
+                resultsDiv.style.color = '#721c24';
+                resultsDiv.innerHTML = `Score: ${score}/4. Don't give up! Study the phases and try again.`;
+            }
+        }
+    </script>
+</body>
+</html>
